@@ -10,11 +10,19 @@ import {
   Button,
   Alert,
   CircularProgress,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Chip,
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import StorageIcon from '@mui/icons-material/Storage';
 import WorkIcon from '@mui/icons-material/Work';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import { configApi } from '../../api/endpoints';
 import type { ConfigSummary } from '../../api/types';
 
@@ -182,39 +190,69 @@ export default function Dashboard() {
         </Grid>
       </Grid>
 
-      {/* Jobs List */}
+      {/* Jobs List - Table Format */}
       {summary?.jobs && summary.jobs.length > 0 && (
-        <>
-          <Typography variant="h5" gutterBottom sx={{ mt: 4 }}>
+        <Box sx={{ mt: 4 }}>
+          <Typography variant="h5" gutterBottom>
             Jobs Overview
           </Typography>
-          <Grid container spacing={2}>
-            {summary.jobs.map((job) => (
-              <Grid item xs={12} sm={6} md={4} key={job.name}>
-                <Card>
-                  <CardContent>
-                    <Typography variant="h6" gutterBottom>
-                      {job.name}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Targets: {job.target_count}
-                    </Typography>
-                    {job.scrape_interval && (
-                      <Typography variant="body2" color="text.secondary">
-                        Interval: {job.scrape_interval}
+          <TableContainer component={Paper} sx={{ mt: 2 }}>
+            <Table>
+              <TableHead>
+                <TableRow sx={{ bgcolor: 'primary.main' }}>
+                  <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>Job Name</TableCell>
+                  <TableCell sx={{ color: 'white', fontWeight: 'bold' }} align="center">
+                    Target Count
+                  </TableCell>
+                  <TableCell sx={{ color: 'white', fontWeight: 'bold' }} align="center">
+                    Scrape Interval
+                  </TableCell>
+                  <TableCell sx={{ color: 'white', fontWeight: 'bold' }} align="right">
+                    Actions
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {summary.jobs.map((job, index) => (
+                  <TableRow
+                    key={job.name}
+                    hover
+                    sx={{ '&:nth-of-type(odd)': { bgcolor: 'action.hover' } }}
+                  >
+                    <TableCell>
+                      <Typography variant="body1" fontWeight="medium">
+                        {job.name}
                       </Typography>
-                    )}
-                  </CardContent>
-                  <CardActions>
-                    <Button size="small" onClick={() => navigate(`/jobs/${job.name}`)}>
-                      View Details
-                    </Button>
-                  </CardActions>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
-        </>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Chip
+                        label={job.target_count}
+                        color="primary"
+                        size="small"
+                        sx={{ minWidth: 50 }}
+                      />
+                    </TableCell>
+                    <TableCell align="center">
+                      <Typography variant="body2" color="text.secondary">
+                        {job.scrape_interval || 'Default'}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="right">
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        startIcon={<VisibilityIcon />}
+                        onClick={() => navigate(`/jobs/${job.name}`)}
+                      >
+                        View
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Box>
       )}
     </Box>
   );

@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: prometheus-ui-backend
+    ports:
+      - "4000:4000"
+    environment:
+      - GIT_REPO_PATH=/grafana-repo
+      - API_HOST=0.0.0.0
+      - API_PORT=4000
+      - CORS_ORIGINS=http://netmon.2gen.com.au,http://localhost
+    volumes:
+      # UPDATE THIS PATH to where your Grafana repo is on the server
+      - /home/ubuntu/Grafana:/grafana-repo
+      - ~/.ssh:/root/.ssh:ro  # For Git SSH access
+    restart: unless-stopped
+    networks:
+      - prometheus-ui-network
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: prometheus-ui-frontend
+    ports:
+      - "80:80"
+    environment:
+      # Use server domain instead of localhost
+      - VITE_API_URL=http://netmon.2gen.com.au:4000/api
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - prometheus-ui-network
+
+networks:
+  prometheus-ui-network:
+    driver: bridge

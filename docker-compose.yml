@@ -8,11 +8,11 @@ services:
       dockerfile: Dockerfile
     container_name: prometheus-ui-backend
     ports:
-      - "3000:3000"
+      - "4000:4000"
     environment:
       - GIT_REPO_PATH=/grafana-repo
       - API_HOST=0.0.0.0
-      - API_PORT=3000
+      - API_PORT=4000
       - CORS_ORIGINS=http://localhost:5173,http://localhost,http://your-server-ip
     volumes:
       - ${GIT_REPO_PATH:-C:/repos/Grafana}:/grafana-repo
@@ -30,7 +30,7 @@ services:
     ports:
       - "80:80"
     environment:
-      - VITE_API_URL=http://localhost:3000/api
+      - VITE_API_URL=http://localhost:4000/api
     depends_on:
       - backend
     restart: unless-stopped
