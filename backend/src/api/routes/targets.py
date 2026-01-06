@@ -3,6 +3,7 @@ from typing import List, Dict, Any
 from src.services.config import PrometheusConfigService, JsonConfigManager
 from src.services.git import GitService
 from src.services.validation import PromtoolValidator
+from src.services.prometheus_reload import PrometheusReloadService
 from src.models.target import (
     NodeTarget,
     WindowsTarget,
@@ -396,6 +397,11 @@ async def add_blackbox_target(target: BlackboxTarget):
         commit_message = f"Add Blackbox ICMP target: {target.link_name} ({target.ip_address})\n\n🤖 Generated with Prometheus Config UI"
         git.commit_and_push(commit_message, ["prometheus.yml"])
 
+
+        # Reload Prometheus configuration
+        reload_service = PrometheusReloadService()
+        reload_service.reload()
+
         return ApiResponse(
             success=True,
             message=f"Successfully added Blackbox target: {target.link_name}"
@@ -427,6 +433,10 @@ async def delete_blackbox_target(index: int):
         # Commit and push
         commit_message = f"Remove Blackbox ICMP target: {target_string}\n\n🤖 Generated with Prometheus Config UI"
         git.commit_and_push(commit_message, ["prometheus.yml"])
+
+        # Reload Prometheus configuration
+        reload_service = PrometheusReloadService()
+        reload_service.reload()
 
         return ApiResponse(
             success=True,
