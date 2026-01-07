@@ -15,7 +15,7 @@ services:
       - API_PORT=4000
       - CORS_ORIGINS=http://localhost:5173,http://localhost,http://your-server-ip
     volumes:
-      - ${GIT_REPO_PATH:-C:/repos/Grafana}:/grafana-repo
+      - ${GIT_REPO_PATH:-/home/admin/Grafana}:/grafana-repo
       - ~/.ssh:/root/.ssh:ro  # For Git SSH access
     restart: unless-stopped
     networks:
