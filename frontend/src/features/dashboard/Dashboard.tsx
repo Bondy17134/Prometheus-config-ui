@@ -22,7 +22,6 @@ import { useNavigate } from 'react-router-dom';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import StorageIcon from '@mui/icons-material/Storage';
 import WorkIcon from '@mui/icons-material/Work';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import { configApi } from '../../api/endpoints';
 import type { ConfigSummary } from '../../api/types';
 
@@ -207,9 +206,6 @@ export default function Dashboard() {
                   <TableCell sx={{ color: 'white', fontWeight: 'bold' }} align="center">
                     Scrape Interval
                   </TableCell>
-                  <TableCell sx={{ color: 'white', fontWeight: 'bold' }} align="right">
-                    Actions
-                  </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -236,16 +232,6 @@ export default function Dashboard() {
                       <Typography variant="body2" color="text.secondary">
                         {job.scrape_interval || 'Default'}
                       </Typography>
-                    </TableCell>
-                    <TableCell align="right">
-                      <Button
-                        size="small"
-                        variant="outlined"
-                        startIcon={<VisibilityIcon />}
-                        onClick={() => navigate(`/jobs/${job.name}`)}
-                      >
-                        View
-                      </Button>
                     </TableCell>
                   </TableRow>
                 ))}

@@ -3,7 +3,7 @@ name: Deploy to Server
 on:
   push:
     branches:
-      - main  # Trigger on push to main branch
+      - master  # Trigger on push to master branch
 
 jobs:
   deploy:
@@ -28,15 +28,16 @@ jobs:
 
             # Pull latest code from GitHub
             echo "📥 Pulling latest code..."
-            git pull origin main
+            git pull origin master
 
             # Stop running containers
             echo "🛑 Stopping containers..."
-            docker-compose down
+            sudo docker-compose down
 
-            # Rebuild and start containers
+            # Rebuild and start containers with correct environment
             echo "🏗️  Building and starting containers..."
-            docker-compose up -d --build
+            export GIT_REPO_PATH=/etc/prometheus
+            sudo -E docker-compose up -d --build
 
             # Show running containers
             echo "✅ Deployment complete! Running containers:"
