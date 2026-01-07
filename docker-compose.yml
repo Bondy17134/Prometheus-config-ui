@@ -26,11 +26,11 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL:-http://localhost:4000/api}
     container_name: prometheus-ui-frontend
     ports:
       - "80:80"
-    environment:
-      - VITE_API_URL=http://localhost:4000/api
     depends_on:
       - backend
     restart: unless-stopped

@@ -37,6 +37,7 @@ jobs:
             # Rebuild and start containers with correct environment
             echo "🏗️  Building and starting containers..."
             export GIT_REPO_PATH=/etc/prometheus
+            export VITE_API_URL=http://netmon.2gen.com.au:4000/api
             sudo -E docker-compose up -d --build
 
             # Show running containers
