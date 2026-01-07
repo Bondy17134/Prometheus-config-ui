@@ -2,7 +2,7 @@
 
 A web-based interface for managing Prometheus configurations without editing YAML files manually.
 
-## Project Overview (Hello Brother!)
+## Project Overview (Hello)
 
 This application allows non-technical users to manage Prometheus monitoring configurations through an intuitive web interface. It eliminates the need for SSH access and manual YAML editing while maintaining configuration safety through multiple validation layers.
 

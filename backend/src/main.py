@@ -3,13 +3,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.config import settings
 from src.api.routes import config, targets, health
 
+# Create the web server
 app = FastAPI(
     title="Prometheus Configuration API",
     description="API for managing Prometheus configurations",
     version="1.0.0"
 )
 
-# Configure CORS
+# Configure CORS (Allow frontend to talk to backend)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # Allow all origins for development
@@ -18,7 +19,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include routers
+# Register all API routes
 app.include_router(health.router, prefix="/api", tags=["health"])
 app.include_router(config.router, prefix="/api", tags=["config"])
 app.include_router(targets.router, prefix="/api/targets", tags=["targets"])
