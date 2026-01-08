@@ -31,7 +31,7 @@ export default function Layout({ children }: LayoutProps) {
             flexGrow: 1,
             p: 3,
             mt: 8,
-            ml: { sm: 30 },
+            ml: { sm: 0 },
             backgroundColor: '#f5f5f5',
           }}
         >
