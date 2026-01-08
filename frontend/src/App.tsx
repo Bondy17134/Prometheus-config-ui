@@ -7,6 +7,7 @@ import AddBlackboxTarget from './features/workflows/AddBlackboxTarget';
 import AddWindowsServer from './features/workflows/AddWindowsServer';
 import TargetList from './features/targets/TargetList';
 import EditTarget from './features/targets/EditTarget';
+import AddTarget from './features/targets/AddTarget';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -26,14 +27,7 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/targets" element={<TargetList />} />
             <Route path="/edit-target/:type/:index" element={<EditTarget />} />
-            <Route
-              path="/add-target"
-              element={
-                <div>
-                  <h1>Add Target - Coming Soon</h1>
-                </div>
-              }
-            />
+            <Route path="/add-target" element={<AddTarget />} />
             <Route
               path="/add-target/linux"
               element={<AddLinuxServer />}
