@@ -59,6 +59,7 @@ export default function TargetList() {
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [deleteDialog, setDeleteDialog] = useState<{
     open: boolean;
     type: 'node' | 'windows' | 'blackbox' | null;
@@ -111,6 +112,9 @@ export default function TargetList() {
 
     try {
       setError(null);
+      setSuccessMessage(null);
+
+      const targetName = deleteDialog.name;
 
       if (deleteDialog.type === 'node') {
         await targetApi.deleteNodeTarget(deleteDialog.index);
@@ -121,7 +125,11 @@ export default function TargetList() {
       }
 
       setDeleteDialog({ open: false, type: null, index: null, name: '' });
+      setSuccessMessage(`Successfully deleted target: ${targetName}`);
       loadTargets();
+
+      // Auto-hide success message after 5 seconds
+      setTimeout(() => setSuccessMessage(null), 5000);
     } catch (err: any) {
       setError(err.response?.data?.detail || err.message || 'Failed to delete target');
     }
@@ -197,6 +205,12 @@ export default function TargetList() {
       {error && (
         <Alert severity="error" sx={{ mb: 3 }} onClose={() => setError(null)}>
           {error}
+        </Alert>
+      )}
+
+      {successMessage && (
+        <Alert severity="success" sx={{ mb: 3 }} onClose={() => setSuccessMessage(null)}>
+          {successMessage}
         </Alert>
       )}
 
