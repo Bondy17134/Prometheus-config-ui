@@ -28,6 +28,7 @@ import {
 import SearchIcon from '@mui/icons-material/Search';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
+import AddIcon from '@mui/icons-material/Add';
 import { targetApi } from '../../api/endpoints';
 
 interface TabPanelProps {
@@ -175,13 +176,22 @@ export default function TargetList() {
 
   return (
     <Box>
-      <Box sx={{ mb: 3 }}>
-        <Typography variant="h4" gutterBottom>
-          Manage Targets
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          View, edit, and delete monitoring targets
-        </Typography>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+        <Box>
+          <Typography variant="h4" gutterBottom>
+            Manage Targets
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            View, edit, and delete monitoring targets
+          </Typography>
+        </Box>
+        <Button
+          variant="contained"
+          startIcon={<AddIcon />}
+          onClick={() => navigate('/add-target')}
+        >
+          Add Target
+        </Button>
       </Box>
 
       {error && (
