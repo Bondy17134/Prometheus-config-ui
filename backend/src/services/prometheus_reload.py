@@ -82,3 +82,12 @@ class PrometheusReloadService:
         except Exception as e:
             logger.error(f"Unexpected error during Prometheus reload: {e}")
             return False
+
+    def reload(self) -> bool:
+        """
+        Alias for reload_config_sync for backwards compatibility
+
+        Returns:
+            bool: True if reload was successful, False otherwise
+        """
+        return self.reload_config_sync()
