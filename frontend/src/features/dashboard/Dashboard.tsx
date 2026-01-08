@@ -4,10 +4,6 @@ import {
   Grid,
   Paper,
   Typography,
-  Card,
-  CardContent,
-  CardActions,
-  Button,
   Alert,
   CircularProgress,
   Table,
@@ -18,15 +14,12 @@ import {
   TableRow,
   Chip,
 } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
-import AddCircleIcon from '@mui/icons-material/AddCircle';
 import StorageIcon from '@mui/icons-material/Storage';
 import WorkIcon from '@mui/icons-material/Work';
 import { configApi } from '../../api/endpoints';
 import type { ConfigSummary } from '../../api/types';
 
 export default function Dashboard() {
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [summary, setSummary] = useState<ConfigSummary | null>(null);
@@ -106,86 +99,6 @@ export default function Dashboard() {
             <Typography variant="h3">{summary?.total_targets || 0}</Typography>
             <Typography variant="body1">Total Targets</Typography>
           </Paper>
-        </Grid>
-        <Grid item xs={12} md={4}>
-          <Paper
-            sx={{
-              p: 3,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              bgcolor: 'success.main',
-              color: 'white',
-            }}
-          >
-            <AddCircleIcon sx={{ fontSize: 48, mb: 1 }} />
-            <Button
-              variant="contained"
-              color="inherit"
-              onClick={() => navigate('/add-target')}
-              sx={{ mt: 1 }}
-            >
-              Add New Target
-            </Button>
-          </Paper>
-        </Grid>
-      </Grid>
-
-      {/* Quick Actions */}
-      <Typography variant="h5" gutterBottom sx={{ mt: 4 }}>
-        Quick Actions
-      </Typography>
-      <Grid container spacing={2}>
-        <Grid item xs={12} sm={6} md={4}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Add Linux Server
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Add a new Linux server with Node Exporter
-              </Typography>
-            </CardContent>
-            <CardActions>
-              <Button size="small" onClick={() => navigate('/add-target/linux')}>
-                Add Server
-              </Button>
-            </CardActions>
-          </Card>
-        </Grid>
-        <Grid item xs={12} sm={6} md={4}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Add Windows Server
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Add a new Windows server with Windows Exporter
-              </Typography>
-            </CardContent>
-            <CardActions>
-              <Button size="small" onClick={() => navigate('/add-target/windows')}>
-                Add Server
-              </Button>
-            </CardActions>
-          </Card>
-        </Grid>
-        <Grid item xs={12} sm={6} md={4}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Add Internet Link
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Add ICMP probe for network monitoring
-              </Typography>
-            </CardContent>
-            <CardActions>
-              <Button size="small" onClick={() => navigate('/add-target/blackbox')}>
-                Add Link
-              </Button>
-            </CardActions>
-          </Card>
         </Grid>
       </Grid>
 
