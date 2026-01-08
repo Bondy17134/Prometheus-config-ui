@@ -28,7 +28,10 @@ jobs:
 
             # Pull latest code from GitHub
             echo "📥 Pulling latest code..."
-            git pull origin main
+            cd ~/prometheus-config-ui
+            git config pull.ff only
+            git fetch origin main
+            git reset --hard origin/main
 
             # Stop running containers
             echo "🛑 Stopping containers..."
