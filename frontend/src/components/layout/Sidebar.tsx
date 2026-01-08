@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Drawer,
   List,
@@ -12,6 +13,7 @@ import StorageIcon from '@mui/icons-material/Storage';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 const drawerWidth = 240;
+const drawerWidthCollapsed = 64;
 
 const menuItems = [
   { text: 'Dashboard', icon: <DashboardIcon />, path: '/' },
@@ -21,16 +23,22 @@ const menuItems = [
 export default function Sidebar() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <Drawer
       variant="permanent"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       sx={{
-        width: drawerWidth,
+        width: isHovered ? drawerWidth : drawerWidthCollapsed,
         flexShrink: 0,
+        transition: 'width 0.3s ease',
         '& .MuiDrawer-paper': {
-          width: drawerWidth,
+          width: isHovered ? drawerWidth : drawerWidthCollapsed,
           boxSizing: 'border-box',
+          transition: 'width 0.3s ease',
+          overflowX: 'hidden',
         },
         display: { xs: 'none', sm: 'block' },
       }}
@@ -42,9 +50,28 @@ export default function Sidebar() {
             <ListItemButton
               selected={location.pathname === item.path}
               onClick={() => navigate(item.path)}
+              sx={{
+                minHeight: 48,
+                justifyContent: isHovered ? 'initial' : 'center',
+                px: 2.5,
+              }}
             >
-              <ListItemIcon>{item.icon}</ListItemIcon>
-              <ListItemText primary={item.text} />
+              <ListItemIcon
+                sx={{
+                  minWidth: 0,
+                  mr: isHovered ? 3 : 'auto',
+                  justifyContent: 'center',
+                }}
+              >
+                {item.icon}
+              </ListItemIcon>
+              <ListItemText
+                primary={item.text}
+                sx={{
+                  opacity: isHovered ? 1 : 0,
+                  transition: 'opacity 0.3s ease',
+                }}
+              />
             </ListItemButton>
           </ListItem>
         ))}
