@@ -67,8 +67,8 @@ export default function Dashboard() {
       </Typography>
 
       {/* Summary Cards */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} md={4}>
+      <Grid container spacing={3} sx={{ mb: 4, justifyContent: 'center' }}>
+        <Grid item xs={12} md={5}>
           <Paper
             sx={{
               p: 3,
@@ -84,7 +84,7 @@ export default function Dashboard() {
             <Typography variant="body1">Total Jobs</Typography>
           </Paper>
         </Grid>
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} md={5}>
           <Paper
             sx={{
               p: 3,
