@@ -10,7 +10,6 @@ import {
 } from '@mui/material';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import StorageIcon from '@mui/icons-material/Storage';
-import AddCircleIcon from '@mui/icons-material/AddCircle';
 import SettingsIcon from '@mui/icons-material/Settings';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -19,7 +18,6 @@ const drawerWidth = 240;
 const menuItems = [
   { text: 'Dashboard', icon: <DashboardIcon />, path: '/' },
   { text: 'Targets', icon: <StorageIcon />, path: '/targets' },
-  { text: 'Add Target', icon: <AddCircleIcon />, path: '/add-target' },
 ];
 
 const bottomMenuItems = [
