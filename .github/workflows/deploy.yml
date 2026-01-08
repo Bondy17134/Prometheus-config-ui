@@ -42,7 +42,7 @@ jobs:
             echo "🏗️  Building and starting containers..."
             export GIT_REPO_PATH=/etc/prometheus
             export VITE_API_URL=http://netmon.2gen.com.au:4000/api
-            sudo -E docker-compose build --no-cache frontend
+            sudo -E docker-compose build --no-cache backend frontend
             sudo -E docker-compose up -d
 
             # Show running containers
