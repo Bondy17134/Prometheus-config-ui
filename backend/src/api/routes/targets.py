@@ -1,9 +1,8 @@
 from fastapi import APIRouter, HTTPException
 from typing import List, Dict, Any
-from src.services.config import PrometheusConfigService, JsonConfigManager
+from src.services.config import JsonConfigManager
 from src.services.git import GitService
 from src.services.validation import PromtoolValidator
-from src.services.prometheus_reload import PrometheusReloadService
 from src.models.target import (
     NodeTarget,
     WindowsTarget,
@@ -22,7 +21,6 @@ async def get_all_targets():
     """Get all targets from all sources"""
     try:
         manager = JsonConfigManager()
-        prometheus_service = PrometheusConfigService()
 
         all_targets = {
             "node": [],
@@ -68,16 +66,16 @@ async def get_all_targets():
 
         # Get Blackbox targets
         try:
-            blackbox_targets = prometheus_service.get_blackbox_targets()
+            blackbox_targets = manager.get_targets("blackbox.json")
             all_targets["blackbox"] = [
                 {
                     "index": idx,
                     "type": "blackbox",
-                    "link_name": target.split("/")[0] if "/" in target else target,
-                    "ip_address": target.split("/")[1] if "/" in target else "",
-                    "target": target
+                    "link_name": t.labels.get("link_name", ""),
+                    "ip_address": t.labels.get("ip_address", ""),
+                    "target": t.targets[0] if t.targets else ""
                 }
-                for idx, target in enumerate(blackbox_targets)
+                for idx, t in enumerate(blackbox_targets)
             ]
         except Exception as e:
             print(f"Error loading blackbox targets: {e}")
@@ -361,49 +359,46 @@ async def delete_windows_target(index: int):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@router.get("/blackbox", response_model=List[str])
+@router.get("/blackbox", response_model=List[Target])
 async def get_blackbox_targets():
     """Get all Blackbox ICMP probe targets"""
     try:
-        service = PrometheusConfigService()
-        return service.get_blackbox_targets()
+        manager = JsonConfigManager()
+        return manager.get_targets("blackbox.json")
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@router.post("/blackbox", response_model=ApiResponse[None])
+@router.post("/blackbox", response_model=ApiResponse[Target])
 async def add_blackbox_target(target: BlackboxTarget):
     """Add a new Blackbox ICMP probe target"""
     try:
-        service = PrometheusConfigService()
+        manager = JsonConfigManager()
         git = GitService()
-        validator = PromtoolValidator()
 
-        # Format: LinkName/IPAddress
-        target_string = f"{target.link_name}/{target.ip_address}"
+        # Create target dict with IP as the target and labels for metadata
+        target_dict = {
+            "targets": [target.ip_address],
+            "labels": {
+                "link_name": target.link_name,
+                "ip_address": target.ip_address
+            }
+        }
 
-        # Add target to blackbox job
-        service.add_blackbox_target(target_string)
+        # Check for duplicates
+        if manager.find_duplicate("blackbox.json", target.ip_address):
+            raise HTTPException(status_code=400, detail=f"Target {target.ip_address} already exists")
 
-        # Validate configuration (skip if promtool not available)
-        if validator.check_promtool_installed():
-            validation = validator.validate_current_config()
-            if not validation.valid:
-                # Rollback
-                service.remove_blackbox_target(target_string)
-                raise HTTPException(status_code=400, detail=f"Validation failed: {', '.join(validation.errors)}")
+        # Add target
+        manager.add_target("blackbox.json", target_dict)
 
         # Commit and push
         commit_message = f"Add Blackbox ICMP target: {target.link_name} ({target.ip_address})\n\n🤖 Generated with Prometheus Config UI"
-        git.commit_and_push(commit_message, ["prometheus.yml"])
-
-
-        # Reload Prometheus configuration
-        reload_service = PrometheusReloadService()
-        reload_service.reload()
+        git.commit_and_push(commit_message, ["blackbox.json"])
 
         return ApiResponse(
             success=True,
+            data=Target(**target_dict),
             message=f"Successfully added Blackbox target: {target.link_name}"
         )
 
@@ -417,30 +412,27 @@ async def add_blackbox_target(target: BlackboxTarget):
 async def delete_blackbox_target(index: int):
     """Delete a Blackbox ICMP probe target by index"""
     try:
-        service = PrometheusConfigService()
+        manager = JsonConfigManager()
         git = GitService()
 
-        # Get all targets to find the one at this index
-        targets = service.get_blackbox_targets()
+        # Get target info before deleting
+        targets = manager.read("blackbox.json")
         if index < 0 or index >= len(targets):
             raise HTTPException(status_code=404, detail="Target not found")
 
-        target_string = targets[index]
+        target_info = targets[index]
+        link_name = target_info.get("labels", {}).get("link_name", "unknown")
 
         # Remove target
-        service.remove_blackbox_target(target_string)
+        manager.remove_target("blackbox.json", index)
 
         # Commit and push
-        commit_message = f"Remove Blackbox ICMP target: {target_string}\n\n🤖 Generated with Prometheus Config UI"
-        git.commit_and_push(commit_message, ["prometheus.yml"])
-
-        # Reload Prometheus configuration
-        reload_service = PrometheusReloadService()
-        reload_service.reload()
+        commit_message = f"Remove Blackbox ICMP target: {link_name}\n\n🤖 Generated with Prometheus Config UI"
+        git.commit_and_push(commit_message, ["blackbox.json"])
 
         return ApiResponse(
             success=True,
-            message=f"Successfully removed Blackbox target: {target_string}"
+            message=f"Successfully removed Blackbox target: {link_name}"
         )
 
     except HTTPException:
