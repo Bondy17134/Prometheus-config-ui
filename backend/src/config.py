@@ -1,7 +1,6 @@
 from pydantic_settings import BaseSettings
 from typing import List
 
-
 class Settings(BaseSettings):
     # Git Configuration
     git_repo_path: str = "C:/repos/Grafana"
@@ -26,6 +25,5 @@ class Settings(BaseSettings):
     @property
     def cors_origins_list(self) -> List[str]:
         return [origin.strip() for origin in self.cors_origins.split(",")]
-
 
 settings = Settings()
