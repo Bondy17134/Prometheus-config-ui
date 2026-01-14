@@ -16,7 +16,8 @@ services:
       - CORS_ORIGINS=http://localhost:5173,http://localhost,http://your-server-ip
     volumes:
       - ${GIT_REPO_PATH:-/home/admin/Grafana}:/grafana-repo
-      - ~/.ssh:/root/.ssh:ro  # For Git SSH access
+      - ~/.gitconfig:/root/.gitconfig:ro  # Git configuration
+      - ~/.git-credentials:/root/.git-credentials:ro  # Git credentials (HTTPS)
     restart: unless-stopped
     networks:
       - prometheus-ui-network
