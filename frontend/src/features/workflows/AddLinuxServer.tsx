@@ -15,10 +15,15 @@ import {
   Step,
   StepLabel,
   Grid,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
 } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { targetApi } from '../../api/endpoints';
 import type { NodeTarget } from '../../api/types';
+import { CONNECTION_TYPES, PRIMARY_BACKUP_OPTIONS } from '../../api/types';
 
 // Validation schema
 const nodeTargetSchema = z.object({
@@ -39,6 +44,8 @@ const nodeTargetSchema = z.object({
     .min(1, 'Port must be between 1 and 65535')
     .max(65535, 'Port must be between 1 and 65535'),
   client: z.string().min(1, 'Client name is required'),
+  connectionType: z.string().optional(),
+  primaryBackup: z.string().optional(),
 });
 
 type NodeTargetForm = z.infer<typeof nodeTargetSchema>;
@@ -57,6 +64,8 @@ export default function AddLinuxServer() {
     handleSubmit,
     formState: { errors },
     getValues,
+    watch,
+    setValue,
   } = useForm<NodeTargetForm>({
     resolver: zodResolver(nodeTargetSchema),
     defaultValues: {
@@ -64,8 +73,13 @@ export default function AddLinuxServer() {
       ipAddress: '',
       port: 9100,
       client: '',
+      connectionType: '',
+      primaryBackup: '',
     },
   });
+
+  const connectionType = watch('connectionType');
+  const primaryBackup = watch('primaryBackup');
 
   const handleNext = () => {
     setActiveStep((prevStep) => prevStep + 1);
@@ -92,6 +106,8 @@ export default function AddLinuxServer() {
         ip_address: data.ipAddress,
         port: data.port,
         client: data.client,
+        connection_type: data.connectionType || undefined,
+        primary_backup: data.primaryBackup || undefined,
       };
 
       const response = await targetApi.addNodeTarget(target);
@@ -172,6 +188,48 @@ export default function AddLinuxServer() {
                   margin="normal"
                 />
               </Grid>
+
+              <Grid item xs={12} md={6}>
+                <FormControl fullWidth margin="normal">
+                  <InputLabel id="connection-type-label">Connection Type</InputLabel>
+                  <Select
+                    labelId="connection-type-label"
+                    label="Connection Type"
+                    value={connectionType}
+                    onChange={(e) => setValue('connectionType', e.target.value)}
+                  >
+                    <MenuItem value="">
+                      <em>None</em>
+                    </MenuItem>
+                    {CONNECTION_TYPES.map((type) => (
+                      <MenuItem key={type} value={type}>
+                        {type}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <FormControl fullWidth margin="normal">
+                  <InputLabel id="primary-backup-label">Primary / Backup</InputLabel>
+                  <Select
+                    labelId="primary-backup-label"
+                    label="Primary / Backup"
+                    value={primaryBackup}
+                    onChange={(e) => setValue('primaryBackup', e.target.value)}
+                  >
+                    <MenuItem value="">
+                      <em>None</em>
+                    </MenuItem>
+                    {PRIMARY_BACKUP_OPTIONS.map((option) => (
+                      <MenuItem key={option} value={option}>
+                        {option}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Grid>
             </Grid>
 
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 3 }}>
@@ -221,6 +279,20 @@ export default function AddLinuxServer() {
                     Port
                   </Typography>
                   <Typography variant="body1">{values.port}</Typography>
+                </Grid>
+
+                <Grid item xs={12} sm={6}>
+                  <Typography variant="caption" color="text.secondary">
+                    Connection Type
+                  </Typography>
+                  <Typography variant="body1">{values.connectionType || '-'}</Typography>
+                </Grid>
+
+                <Grid item xs={12} sm={6}>
+                  <Typography variant="caption" color="text.secondary">
+                    Primary / Backup
+                  </Typography>
+                  <Typography variant="body1">{values.primaryBackup || '-'}</Typography>
                 </Grid>
 
                 <Grid item xs={12}>

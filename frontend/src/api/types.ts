@@ -51,6 +51,8 @@ export interface NodeTarget {
   ip_address: string;
   port: number;
   client: string;
+  connection_type?: string;
+  primary_backup?: string;
 }
 
 export interface WindowsTarget {
@@ -58,13 +60,21 @@ export interface WindowsTarget {
   ip_address: string;
   port: number;
   client: string;
+  connection_type?: string;
+  primary_backup?: string;
 }
 
 export interface BlackboxTarget {
   link_name: string;
   ip_address: string;
   client_name?: string;
+  connection_type?: string;
+  primary_backup?: string;
 }
+
+// Constants for dropdown options
+export const CONNECTION_TYPES = ['5G', '4G', 'NBN', 'Fiber', 'ADSL', 'Ethernet'] as const;
+export const PRIMARY_BACKUP_OPTIONS = ['Primary', 'Backup'] as const;
 
 export interface ThreeCXTarget {
   hostname: string;

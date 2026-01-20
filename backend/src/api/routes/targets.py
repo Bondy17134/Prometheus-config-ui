@@ -39,7 +39,9 @@ async def get_all_targets():
                     "client": t.labels.get("client", ""),
                     "target": t.targets[0] if t.targets else "",
                     "ip_address": t.targets[0].split(":")[0] if t.targets else "",
-                    "port": int(t.targets[0].split(":")[1]) if t.targets and ":" in t.targets[0] else 9100
+                    "port": int(t.targets[0].split(":")[1]) if t.targets and ":" in t.targets[0] else 9100,
+                    "connection_type": t.labels.get("connection_type", ""),
+                    "primary_backup": t.labels.get("primary_backup", "")
                 }
                 for idx, t in enumerate(node_targets)
             ]
@@ -57,7 +59,9 @@ async def get_all_targets():
                     "client": t.labels.get("client", ""),
                     "target": t.targets[0] if t.targets else "",
                     "ip_address": t.targets[0].split(":")[0] if t.targets else "",
-                    "port": int(t.targets[0].split(":")[1]) if t.targets and ":" in t.targets[0] else 9182
+                    "port": int(t.targets[0].split(":")[1]) if t.targets and ":" in t.targets[0] else 9182,
+                    "connection_type": t.labels.get("connection_type", ""),
+                    "primary_backup": t.labels.get("primary_backup", "")
                 }
                 for idx, t in enumerate(windows_targets)
             ]
@@ -73,7 +77,9 @@ async def get_all_targets():
                     "type": "blackbox",
                     "link_name": t.labels.get("link_name", ""),
                     "ip_address": t.labels.get("ip_address", ""),
-                    "target": t.targets[0] if t.targets else ""
+                    "target": t.targets[0] if t.targets else "",
+                    "connection_type": t.labels.get("connection_type", ""),
+                    "primary_backup": t.labels.get("primary_backup", "")
                 }
                 for idx, t in enumerate(blackbox_targets)
             ]
@@ -105,12 +111,18 @@ async def add_node_target(target: NodeTarget):
         validator = PromtoolValidator()
 
         # Create target dict
+        labels = {
+            "hostname": target.hostname,
+            "client": target.client
+        }
+        if target.connection_type:
+            labels["connection_type"] = target.connection_type
+        if target.primary_backup:
+            labels["primary_backup"] = target.primary_backup
+
         target_dict = {
             "targets": [f"{target.ip_address}:{target.port}"],
-            "labels": {
-                "hostname": target.hostname,
-                "client": target.client
-            }
+            "labels": labels
         }
 
         # Check for duplicates
@@ -163,12 +175,18 @@ async def update_node_target(index: int, target: NodeTarget):
         old_hostname = targets[index].get("labels", {}).get("hostname", "unknown")
 
         # Create updated target dict
+        labels = {
+            "hostname": target.hostname,
+            "client": target.client
+        }
+        if target.connection_type:
+            labels["connection_type"] = target.connection_type
+        if target.primary_backup:
+            labels["primary_backup"] = target.primary_backup
+
         target_dict = {
             "targets": [f"{target.ip_address}:{target.port}"],
-            "labels": {
-                "hostname": target.hostname,
-                "client": target.client
-            }
+            "labels": labels
         }
 
         # Update target
@@ -242,12 +260,18 @@ async def add_windows_target(target: WindowsTarget):
         validator = PromtoolValidator()
 
         # Create target dict
+        labels = {
+            "hostname": target.hostname,
+            "client": target.client
+        }
+        if target.connection_type:
+            labels["connection_type"] = target.connection_type
+        if target.primary_backup:
+            labels["primary_backup"] = target.primary_backup
+
         target_dict = {
             "targets": [f"{target.ip_address}:{target.port}"],
-            "labels": {
-                "hostname": target.hostname,
-                "client": target.client
-            }
+            "labels": labels
         }
 
         # Check for duplicates
@@ -299,12 +323,18 @@ async def update_windows_target(index: int, target: WindowsTarget):
         old_hostname = targets[index].get("labels", {}).get("hostname", "unknown")
 
         # Create updated target dict
+        labels = {
+            "hostname": target.hostname,
+            "client": target.client
+        }
+        if target.connection_type:
+            labels["connection_type"] = target.connection_type
+        if target.primary_backup:
+            labels["primary_backup"] = target.primary_backup
+
         target_dict = {
             "targets": [f"{target.ip_address}:{target.port}"],
-            "labels": {
-                "hostname": target.hostname,
-                "client": target.client
-            }
+            "labels": labels
         }
 
         # Update target
@@ -377,12 +407,18 @@ async def add_blackbox_target(target: BlackboxTarget):
         git = GitService()
 
         # Create target dict with IP as the target and labels for metadata
+        labels = {
+            "link_name": target.link_name,
+            "ip_address": target.ip_address
+        }
+        if target.connection_type:
+            labels["connection_type"] = target.connection_type
+        if target.primary_backup:
+            labels["primary_backup"] = target.primary_backup
+
         target_dict = {
             "targets": [target.ip_address],
-            "labels": {
-                "link_name": target.link_name,
-                "ip_address": target.ip_address
-            }
+            "labels": labels
         }
 
         # Check for duplicates

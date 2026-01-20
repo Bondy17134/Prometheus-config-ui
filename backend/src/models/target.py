@@ -12,6 +12,8 @@ class NodeTarget(BaseModel):
     ip_address: str = Field(..., description="Server IP address")
     port: int = Field(default=9100, ge=1, le=65535, description="Node exporter port")
     client: str = Field(..., min_length=1, description="Client name")
+    connection_type: Optional[str] = Field(None, description="Connection type (5G, 4G, NBN, Fiber, ADSL, Ethernet)")
+    primary_backup: Optional[str] = Field(None, description="Primary or Backup connection")
 
 
 class WindowsTarget(BaseModel):
@@ -19,12 +21,16 @@ class WindowsTarget(BaseModel):
     ip_address: str = Field(..., description="Server IP address")
     port: int = Field(default=9182, ge=1, le=65535, description="Windows exporter port")
     client: str = Field(..., min_length=1, description="Client name")
+    connection_type: Optional[str] = Field(None, description="Connection type (5G, 4G, NBN, Fiber, ADSL, Ethernet)")
+    primary_backup: Optional[str] = Field(None, description="Primary or Backup connection")
 
 
 class BlackboxTarget(BaseModel):
     link_name: str = Field(..., min_length=1, description="Link/client name")
     ip_address: str = Field(..., description="IP address to probe")
     client_name: Optional[str] = Field(None, description="Optional client name")
+    connection_type: Optional[str] = Field(None, description="Connection type (5G, 4G, NBN, Fiber, ADSL, Ethernet)")
+    primary_backup: Optional[str] = Field(None, description="Primary or Backup connection")
 
 
 class ThreeCXTarget(BaseModel):

@@ -12,10 +12,15 @@ import {
   Alert,
   CircularProgress,
   Grid,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { targetApi } from '../../api/endpoints';
 import type { NodeTarget, WindowsTarget } from '../../api/types';
+import { CONNECTION_TYPES, PRIMARY_BACKUP_OPTIONS } from '../../api/types';
 
 // Validation schemas
 const nodeTargetSchema = z.object({
@@ -36,6 +41,8 @@ const nodeTargetSchema = z.object({
     .min(1, 'Port must be between 1 and 65535')
     .max(65535, 'Port must be between 1 and 65535'),
   client: z.string().min(1, 'Client name is required'),
+  connectionType: z.string().optional(),
+  primaryBackup: z.string().optional(),
 });
 
 const windowsTargetSchema = nodeTargetSchema;
@@ -57,6 +64,7 @@ export default function EditTarget() {
     handleSubmit,
     formState: { errors },
     setValue,
+    watch,
   } = useForm<TargetForm>({
     resolver: zodResolver(type === 'node' ? nodeTargetSchema : windowsTargetSchema),
     defaultValues: {
@@ -64,8 +72,13 @@ export default function EditTarget() {
       ipAddress: '',
       port: type === 'node' ? 9100 : 9182,
       client: '',
+      connectionType: '',
+      primaryBackup: '',
     },
   });
+
+  const connectionType = watch('connectionType');
+  const primaryBackup = watch('primaryBackup');
 
   useEffect(() => {
     if (targetData) {
@@ -73,6 +86,8 @@ export default function EditTarget() {
       setValue('ipAddress', targetData.ip_address || '');
       setValue('port', targetData.port || (type === 'node' ? 9100 : 9182));
       setValue('client', targetData.client || '');
+      setValue('connectionType', targetData.connection_type || '');
+      setValue('primaryBackup', targetData.primary_backup || '');
     }
   }, [targetData, setValue, type]);
 
@@ -89,6 +104,8 @@ export default function EditTarget() {
           ip_address: data.ipAddress,
           port: data.port,
           client: data.client,
+          connection_type: data.connectionType || undefined,
+          primary_backup: data.primaryBackup || undefined,
         };
         await targetApi.updateNodeTarget(targetIndex, target);
       } else if (type === 'windows') {
@@ -97,6 +114,8 @@ export default function EditTarget() {
           ip_address: data.ipAddress,
           port: data.port,
           client: data.client,
+          connection_type: data.connectionType || undefined,
+          primary_backup: data.primaryBackup || undefined,
         };
         await targetApi.updateWindowsTarget(targetIndex, target);
       }
@@ -212,6 +231,48 @@ export default function EditTarget() {
                 margin="normal"
                 disabled={loading || success}
               />
+            </Grid>
+
+            <Grid item xs={12} md={6}>
+              <FormControl fullWidth margin="normal" disabled={loading || success}>
+                <InputLabel id="connection-type-label">Connection Type</InputLabel>
+                <Select
+                  labelId="connection-type-label"
+                  label="Connection Type"
+                  value={connectionType}
+                  onChange={(e) => setValue('connectionType', e.target.value)}
+                >
+                  <MenuItem value="">
+                    <em>None</em>
+                  </MenuItem>
+                  {CONNECTION_TYPES.map((connType) => (
+                    <MenuItem key={connType} value={connType}>
+                      {connType}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={12} md={6}>
+              <FormControl fullWidth margin="normal" disabled={loading || success}>
+                <InputLabel id="primary-backup-label">Primary / Backup</InputLabel>
+                <Select
+                  labelId="primary-backup-label"
+                  label="Primary / Backup"
+                  value={primaryBackup}
+                  onChange={(e) => setValue('primaryBackup', e.target.value)}
+                >
+                  <MenuItem value="">
+                    <em>None</em>
+                  </MenuItem>
+                  {PRIMARY_BACKUP_OPTIONS.map((option) => (
+                    <MenuItem key={option} value={option}>
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
             </Grid>
           </Grid>
 

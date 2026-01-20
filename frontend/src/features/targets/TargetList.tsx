@@ -247,6 +247,8 @@ export default function TargetList() {
                   <TableCell>Client</TableCell>
                   <TableCell>IP Address</TableCell>
                   <TableCell>Port</TableCell>
+                  <TableCell>Connection</TableCell>
+                  <TableCell>Role</TableCell>
                   <TableCell>Type</TableCell>
                   <TableCell align="right">Actions</TableCell>
                 </TableRow>
@@ -254,7 +256,7 @@ export default function TargetList() {
               <TableBody>
                 {filterTargets(targets.node, 'node').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} align="center">
+                    <TableCell colSpan={8} align="center">
                       <Typography color="text.secondary">No Linux servers found</Typography>
                     </TableCell>
                   </TableRow>
@@ -265,6 +267,25 @@ export default function TargetList() {
                       <TableCell>{target.client}</TableCell>
                       <TableCell sx={{ fontFamily: 'monospace' }}>{target.ip_address}</TableCell>
                       <TableCell>{target.port}</TableCell>
+                      <TableCell>
+                        {target.connection_type ? (
+                          <Chip label={target.connection_type} size="small" variant="outlined" />
+                        ) : (
+                          <Typography color="text.secondary" variant="body2">-</Typography>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        {target.primary_backup ? (
+                          <Chip
+                            label={target.primary_backup}
+                            size="small"
+                            color={target.primary_backup === 'Primary' ? 'info' : 'default'}
+                            variant="outlined"
+                          />
+                        ) : (
+                          <Typography color="text.secondary" variant="body2">-</Typography>
+                        )}
+                      </TableCell>
                       <TableCell>
                         <Chip label="Node Exporter" color={getTypeColor('node')} size="small" />
                       </TableCell>
@@ -305,6 +326,8 @@ export default function TargetList() {
                   <TableCell>Client</TableCell>
                   <TableCell>IP Address</TableCell>
                   <TableCell>Port</TableCell>
+                  <TableCell>Connection</TableCell>
+                  <TableCell>Role</TableCell>
                   <TableCell>Type</TableCell>
                   <TableCell align="right">Actions</TableCell>
                 </TableRow>
@@ -312,7 +335,7 @@ export default function TargetList() {
               <TableBody>
                 {filterTargets(targets.windows, 'windows').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} align="center">
+                    <TableCell colSpan={8} align="center">
                       <Typography color="text.secondary">No Windows servers found</Typography>
                     </TableCell>
                   </TableRow>
@@ -323,6 +346,25 @@ export default function TargetList() {
                       <TableCell>{target.client}</TableCell>
                       <TableCell sx={{ fontFamily: 'monospace' }}>{target.ip_address}</TableCell>
                       <TableCell>{target.port}</TableCell>
+                      <TableCell>
+                        {target.connection_type ? (
+                          <Chip label={target.connection_type} size="small" variant="outlined" />
+                        ) : (
+                          <Typography color="text.secondary" variant="body2">-</Typography>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        {target.primary_backup ? (
+                          <Chip
+                            label={target.primary_backup}
+                            size="small"
+                            color={target.primary_backup === 'Primary' ? 'info' : 'default'}
+                            variant="outlined"
+                          />
+                        ) : (
+                          <Typography color="text.secondary" variant="body2">-</Typography>
+                        )}
+                      </TableCell>
                       <TableCell>
                         <Chip label="Windows Exporter" color={getTypeColor('windows')} size="small" />
                       </TableCell>
@@ -361,7 +403,8 @@ export default function TargetList() {
                 <TableRow>
                   <TableCell>Link Name</TableCell>
                   <TableCell>IP Address</TableCell>
-                  <TableCell>Target String</TableCell>
+                  <TableCell>Connection</TableCell>
+                  <TableCell>Role</TableCell>
                   <TableCell>Type</TableCell>
                   <TableCell align="right">Actions</TableCell>
                 </TableRow>
@@ -369,7 +412,7 @@ export default function TargetList() {
               <TableBody>
                 {filterTargets(targets.blackbox, 'blackbox').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} align="center">
+                    <TableCell colSpan={6} align="center">
                       <Typography color="text.secondary">No Blackbox probes found</Typography>
                     </TableCell>
                   </TableRow>
@@ -378,8 +421,24 @@ export default function TargetList() {
                     <TableRow key={target.index} hover>
                       <TableCell>{target.link_name}</TableCell>
                       <TableCell sx={{ fontFamily: 'monospace' }}>{target.ip_address}</TableCell>
-                      <TableCell sx={{ fontFamily: 'monospace', bgcolor: '#f5f5f5' }}>
-                        {target.target}
+                      <TableCell>
+                        {target.connection_type ? (
+                          <Chip label={target.connection_type} size="small" variant="outlined" />
+                        ) : (
+                          <Typography color="text.secondary" variant="body2">-</Typography>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        {target.primary_backup ? (
+                          <Chip
+                            label={target.primary_backup}
+                            size="small"
+                            color={target.primary_backup === 'Primary' ? 'info' : 'default'}
+                            variant="outlined"
+                          />
+                        ) : (
+                          <Typography color="text.secondary" variant="body2">-</Typography>
+                        )}
                       </TableCell>
                       <TableCell>
                         <Chip label="ICMP Probe" color={getTypeColor('blackbox')} size="small" />
