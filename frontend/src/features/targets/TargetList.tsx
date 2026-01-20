@@ -161,18 +161,6 @@ export default function TargetList() {
     });
   };
 
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'node':
-        return 'primary';
-      case 'windows':
-        return 'secondary';
-      case 'blackbox':
-        return 'success';
-      default:
-        return 'default';
-    }
-  };
 
   if (loading) {
     return (
@@ -248,14 +236,13 @@ export default function TargetList() {
                   <TableCell>Port</TableCell>
                   <TableCell>Connection</TableCell>
                   <TableCell>Role</TableCell>
-                  <TableCell>Type</TableCell>
                   <TableCell align="right">Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {filterTargets(targets.node, 'node').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} align="center">
+                    <TableCell colSpan={6} align="center">
                       <Typography color="text.secondary">No Linux servers found</Typography>
                     </TableCell>
                   </TableRow>
@@ -283,9 +270,6 @@ export default function TargetList() {
                         ) : (
                           <Typography color="text.secondary" variant="body2">-</Typography>
                         )}
-                      </TableCell>
-                      <TableCell>
-                        <Chip label="Node Exporter" color={getTypeColor('node')} size="small" />
                       </TableCell>
                       <TableCell align="right">
                         <Tooltip title="Edit">
@@ -325,14 +309,13 @@ export default function TargetList() {
                   <TableCell>Port</TableCell>
                   <TableCell>Connection</TableCell>
                   <TableCell>Role</TableCell>
-                  <TableCell>Type</TableCell>
                   <TableCell align="right">Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {filterTargets(targets.windows, 'windows').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} align="center">
+                    <TableCell colSpan={6} align="center">
                       <Typography color="text.secondary">No Windows servers found</Typography>
                     </TableCell>
                   </TableRow>
@@ -360,9 +343,6 @@ export default function TargetList() {
                         ) : (
                           <Typography color="text.secondary" variant="body2">-</Typography>
                         )}
-                      </TableCell>
-                      <TableCell>
-                        <Chip label="Windows Exporter" color={getTypeColor('windows')} size="small" />
                       </TableCell>
                       <TableCell align="right">
                         <Tooltip title="Edit">
@@ -401,14 +381,13 @@ export default function TargetList() {
                   <TableCell>IP Address</TableCell>
                   <TableCell>Connection</TableCell>
                   <TableCell>Role</TableCell>
-                  <TableCell>Type</TableCell>
                   <TableCell align="right">Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {filterTargets(targets.blackbox, 'blackbox').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} align="center">
+                    <TableCell colSpan={5} align="center">
                       <Typography color="text.secondary">No Blackbox probes found</Typography>
                     </TableCell>
                   </TableRow>
@@ -435,9 +414,6 @@ export default function TargetList() {
                         ) : (
                           <Typography color="text.secondary" variant="body2">-</Typography>
                         )}
-                      </TableCell>
-                      <TableCell>
-                        <Chip label="ICMP Probe" color={getTypeColor('blackbox')} size="small" />
                       </TableCell>
                       <TableCell align="right">
                         <Tooltip title="Delete">
