@@ -294,47 +294,51 @@ export default function EditTarget() {
               </>
             )}
 
-            <Grid item xs={12} md={6}>
-              <FormControl fullWidth margin="normal" disabled={loading || success}>
-                <InputLabel id="connection-type-label">Connection Type</InputLabel>
-                <Select
-                  labelId="connection-type-label"
-                  label="Connection Type"
-                  value={connectionType}
-                  onChange={(e) => setValue('connectionType', e.target.value)}
-                >
-                  <MenuItem value="">
-                    <em>None</em>
-                  </MenuItem>
-                  {CONNECTION_TYPES.map((connType) => (
-                    <MenuItem key={connType} value={connType}>
-                      {connType}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Grid>
+            {type === 'blackbox' && (
+              <>
+                <Grid item xs={12} md={6}>
+                  <FormControl fullWidth margin="normal" disabled={loading || success}>
+                    <InputLabel id="connection-type-label">Connection Type</InputLabel>
+                    <Select
+                      labelId="connection-type-label"
+                      label="Connection Type"
+                      value={connectionType}
+                      onChange={(e) => setValue('connectionType', e.target.value)}
+                    >
+                      <MenuItem value="">
+                        <em>None</em>
+                      </MenuItem>
+                      {CONNECTION_TYPES.map((connType) => (
+                        <MenuItem key={connType} value={connType}>
+                          {connType}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </Grid>
 
-            <Grid item xs={12} md={6}>
-              <FormControl fullWidth margin="normal" disabled={loading || success}>
-                <InputLabel id="primary-backup-label">Primary / Backup</InputLabel>
-                <Select
-                  labelId="primary-backup-label"
-                  label="Primary / Backup"
-                  value={primaryBackup}
-                  onChange={(e) => setValue('primaryBackup', e.target.value)}
-                >
-                  <MenuItem value="">
-                    <em>None</em>
-                  </MenuItem>
-                  {PRIMARY_BACKUP_OPTIONS.map((option) => (
-                    <MenuItem key={option} value={option}>
-                      {option}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Grid>
+                <Grid item xs={12} md={6}>
+                  <FormControl fullWidth margin="normal" disabled={loading || success}>
+                    <InputLabel id="primary-backup-label">Primary / Backup</InputLabel>
+                    <Select
+                      labelId="primary-backup-label"
+                      label="Primary / Backup"
+                      value={primaryBackup}
+                      onChange={(e) => setValue('primaryBackup', e.target.value)}
+                    >
+                      <MenuItem value="">
+                        <em>None</em>
+                      </MenuItem>
+                      {PRIMARY_BACKUP_OPTIONS.map((option) => (
+                        <MenuItem key={option} value={option}>
+                          {option}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </Grid>
+              </>
+            )}
           </Grid>
 
           <Alert severity="warning" sx={{ mt: 3 }}>
