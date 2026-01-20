@@ -135,7 +135,7 @@ export default function TargetList() {
     }
   };
 
-  const handleEdit = (type: 'node' | 'windows', target: any) => {
+  const handleEdit = (type: 'node' | 'windows' | 'blackbox', target: any) => {
     // Navigate to edit page with target data
     navigate(`/edit-target/${type}/${target.index}`, { state: { target } });
   };
@@ -234,15 +234,13 @@ export default function TargetList() {
                   <TableCell sx={{ fontWeight: 'bold' }}>Client (Hostname)</TableCell>
                   <TableCell sx={{ fontWeight: 'bold' }}>IP Address</TableCell>
                   <TableCell sx={{ fontWeight: 'bold' }}>Port</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold' }}>Connection</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold' }}>Role</TableCell>
                   <TableCell align="right" sx={{ fontWeight: 'bold' }}>Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {filterTargets(targets.node, 'node').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} align="center">
+                    <TableCell colSpan={4} align="center">
                       <Typography color="text.secondary">No Linux servers found</Typography>
                     </TableCell>
                   </TableRow>
@@ -252,25 +250,6 @@ export default function TargetList() {
                       <TableCell>{target.client} ({target.hostname})</TableCell>
                       <TableCell sx={{ fontFamily: 'monospace' }}>{target.ip_address}</TableCell>
                       <TableCell>{target.port}</TableCell>
-                      <TableCell>
-                        {target.connection_type ? (
-                          <Chip label={target.connection_type} size="small" variant="outlined" />
-                        ) : (
-                          <Typography color="text.secondary" variant="body2">-</Typography>
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        {target.primary_backup ? (
-                          <Chip
-                            label={target.primary_backup}
-                            size="small"
-                            color={target.primary_backup === 'Primary' ? 'info' : 'default'}
-                            variant="outlined"
-                          />
-                        ) : (
-                          <Typography color="text.secondary" variant="body2">-</Typography>
-                        )}
-                      </TableCell>
                       <TableCell align="right">
                         <Tooltip title="Edit">
                           <IconButton
@@ -307,15 +286,13 @@ export default function TargetList() {
                   <TableCell sx={{ fontWeight: 'bold' }}>Client (Hostname)</TableCell>
                   <TableCell sx={{ fontWeight: 'bold' }}>IP Address</TableCell>
                   <TableCell sx={{ fontWeight: 'bold' }}>Port</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold' }}>Connection</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold' }}>Role</TableCell>
                   <TableCell align="right" sx={{ fontWeight: 'bold' }}>Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {filterTargets(targets.windows, 'windows').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} align="center">
+                    <TableCell colSpan={4} align="center">
                       <Typography color="text.secondary">No Windows servers found</Typography>
                     </TableCell>
                   </TableRow>
@@ -325,25 +302,6 @@ export default function TargetList() {
                       <TableCell>{target.client} ({target.hostname})</TableCell>
                       <TableCell sx={{ fontFamily: 'monospace' }}>{target.ip_address}</TableCell>
                       <TableCell>{target.port}</TableCell>
-                      <TableCell>
-                        {target.connection_type ? (
-                          <Chip label={target.connection_type} size="small" variant="outlined" />
-                        ) : (
-                          <Typography color="text.secondary" variant="body2">-</Typography>
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        {target.primary_backup ? (
-                          <Chip
-                            label={target.primary_backup}
-                            size="small"
-                            color={target.primary_backup === 'Primary' ? 'info' : 'default'}
-                            variant="outlined"
-                          />
-                        ) : (
-                          <Typography color="text.secondary" variant="body2">-</Typography>
-                        )}
-                      </TableCell>
                       <TableCell align="right">
                         <Tooltip title="Edit">
                           <IconButton
@@ -416,6 +374,15 @@ export default function TargetList() {
                         )}
                       </TableCell>
                       <TableCell align="right">
+                        <Tooltip title="Edit">
+                          <IconButton
+                            size="small"
+                            onClick={() => handleEdit('blackbox' as 'node', target)}
+                            color="primary"
+                          >
+                            <EditIcon />
+                          </IconButton>
+                        </Tooltip>
                         <Tooltip title="Delete">
                           <IconButton
                             size="small"

@@ -52,6 +52,8 @@ export const targetApi = {
   getBlackboxTargets: () => apiClient.get<string[]>('/targets/blackbox'),
   addBlackboxTarget: (target: BlackboxTarget) =>
     apiClient.post<ApiResponse<void>>('/targets/blackbox', target),
+  updateBlackboxTarget: (index: number, target: BlackboxTarget) =>
+    apiClient.put<ApiResponse<void>>(`/targets/blackbox/${index}`, target),
   deleteBlackboxTarget: (index: number) =>
     apiClient.delete<ApiResponse<void>>(`/targets/blackbox/${index}`),
 
