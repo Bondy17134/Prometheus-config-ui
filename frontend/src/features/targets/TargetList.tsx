@@ -230,13 +230,13 @@ export default function TargetList() {
           <TableContainer>
             <Table>
               <TableHead>
-                <TableRow>
-                  <TableCell>Client (Hostname)</TableCell>
-                  <TableCell>IP Address</TableCell>
-                  <TableCell>Port</TableCell>
-                  <TableCell>Connection</TableCell>
-                  <TableCell>Role</TableCell>
-                  <TableCell align="right">Actions</TableCell>
+                <TableRow sx={{ backgroundColor: 'action.hover' }}>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Client (Hostname)</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>IP Address</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Port</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Connection</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Role</TableCell>
+                  <TableCell align="right" sx={{ fontWeight: 'bold' }}>Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -303,13 +303,13 @@ export default function TargetList() {
           <TableContainer>
             <Table>
               <TableHead>
-                <TableRow>
-                  <TableCell>Client (Hostname)</TableCell>
-                  <TableCell>IP Address</TableCell>
-                  <TableCell>Port</TableCell>
-                  <TableCell>Connection</TableCell>
-                  <TableCell>Role</TableCell>
-                  <TableCell align="right">Actions</TableCell>
+                <TableRow sx={{ backgroundColor: 'action.hover' }}>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Client (Hostname)</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>IP Address</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Port</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Connection</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Role</TableCell>
+                  <TableCell align="right" sx={{ fontWeight: 'bold' }}>Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -376,12 +376,12 @@ export default function TargetList() {
           <TableContainer>
             <Table>
               <TableHead>
-                <TableRow>
-                  <TableCell>Link Name</TableCell>
-                  <TableCell>IP Address</TableCell>
-                  <TableCell>Connection</TableCell>
-                  <TableCell>Role</TableCell>
-                  <TableCell align="right">Actions</TableCell>
+                <TableRow sx={{ backgroundColor: 'action.hover' }}>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Link Name</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>IP Address</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Connection</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Role</TableCell>
+                  <TableCell align="right" sx={{ fontWeight: 'bold' }}>Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
