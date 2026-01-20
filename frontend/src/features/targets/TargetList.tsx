@@ -243,8 +243,7 @@ export default function TargetList() {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>Hostname</TableCell>
-                  <TableCell>Client</TableCell>
+                  <TableCell>Client (Hostname)</TableCell>
                   <TableCell>IP Address</TableCell>
                   <TableCell>Port</TableCell>
                   <TableCell>Connection</TableCell>
@@ -256,15 +255,14 @@ export default function TargetList() {
               <TableBody>
                 {filterTargets(targets.node, 'node').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={8} align="center">
+                    <TableCell colSpan={7} align="center">
                       <Typography color="text.secondary">No Linux servers found</Typography>
                     </TableCell>
                   </TableRow>
                 ) : (
                   filterTargets(targets.node, 'node').map((target) => (
                     <TableRow key={target.index} hover>
-                      <TableCell>{target.hostname}</TableCell>
-                      <TableCell>{target.client}</TableCell>
+                      <TableCell>{target.client} ({target.hostname})</TableCell>
                       <TableCell sx={{ fontFamily: 'monospace' }}>{target.ip_address}</TableCell>
                       <TableCell>{target.port}</TableCell>
                       <TableCell>
@@ -322,8 +320,7 @@ export default function TargetList() {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>Hostname</TableCell>
-                  <TableCell>Client</TableCell>
+                  <TableCell>Client (Hostname)</TableCell>
                   <TableCell>IP Address</TableCell>
                   <TableCell>Port</TableCell>
                   <TableCell>Connection</TableCell>
@@ -335,15 +332,14 @@ export default function TargetList() {
               <TableBody>
                 {filterTargets(targets.windows, 'windows').length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={8} align="center">
+                    <TableCell colSpan={7} align="center">
                       <Typography color="text.secondary">No Windows servers found</Typography>
                     </TableCell>
                   </TableRow>
                 ) : (
                   filterTargets(targets.windows, 'windows').map((target) => (
                     <TableRow key={target.index} hover>
-                      <TableCell>{target.hostname}</TableCell>
-                      <TableCell>{target.client}</TableCell>
+                      <TableCell>{target.client} ({target.hostname})</TableCell>
                       <TableCell sx={{ fontFamily: 'monospace' }}>{target.ip_address}</TableCell>
                       <TableCell>{target.port}</TableCell>
                       <TableCell>
